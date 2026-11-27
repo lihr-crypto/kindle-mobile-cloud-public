@@ -1,0 +1,14 @@
+import {readFile} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {resolve,join} from 'node:path';
+import {verifyNativeLayout} from './verify-elf.mjs';
+const here=fileURLToPath(new URL('.',import.meta.url));
+const project=resolve(here,'../..');
+const compiler=process.env.PAPERCAL_ZIG||join(project,'work/toolchains/zig-aarch64-macos-0.14.1/zig');
+const headers=process.env.PAPERCAL_X11_HEADERS||join(project,'work/toolchains/xorg-headers');
+const sysroot=process.env.PAPERCAL_DEVICE_SYSROOT;
+if(!sysroot)throw Error('Set PAPERCAL_DEVICE_SYSROOT to the device sysroot before building.');
+const r=spawnSync(compiler,['cc','-target','arm-linux-gnueabihf.2.17','-mcpu=cortex_a9','-std=c99','-ffile-prefix-map='+project+'=.','-O2','-Wall','-Wextra','-Wl,-s','-I'+headers,join(here,'viewer.c'),join(sysroot,'usr/lib/libX11.so.6'),'-Wl,--allow-shlib-undefined','-Wl,-T,'+join(here,'relocations.ld'),'-o',join(project,'kindle/extensions/papercal-dashboard/bin/native-viewer')],{stdio:'inherit'});
+if(r.status!==0)throw r.error||Error('Native viewer compile failed');
+verifyNativeLayout(await readFile(join(project,'kindle/extensions/papercal-dashboard/bin/native-viewer')));

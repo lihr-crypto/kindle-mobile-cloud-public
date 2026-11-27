@@ -1,0 +1,66 @@
+{
+  "items": [
+    {
+      "name": "Daily Dashboard",
+      "priority": 10,
+      "items": [
+        {
+          "name": "Open Fullscreen Dashboard",
+          "action": "./bin/dashboard.sh start",
+          "exitmenu": true,
+          "refresh": false,
+          "status": false
+        },
+        {
+          "name": "Return to Kindle Home",
+          "action": "./bin/dashboard.sh home",
+          "exitmenu": true,
+          "refresh": false,
+          "status": false
+        },
+        {
+          "name": "Show Phone Selected Page",
+          "action": "./bin/dashboard.sh start current",
+          "exitmenu": true,
+          "refresh": false,
+          "status": false
+        },
+        {
+          "name": "Show Weather Calendar",
+          "action": "./bin/dashboard.sh start weather",
+          "exitmenu": true,
+          "refresh": false,
+          "status": false
+        },
+        {
+          "name": "Show Tasks AI Quota",
+          "action": "./bin/dashboard.sh start work",
+          "exitmenu": true,
+          "refresh": false,
+          "status": false
+        },
+        {
+          "name": "Open Browser Backup",
+          "action": "./bin/dashboard.sh browser current",
+          "exitmenu": true,
+          "refresh": false,
+          "status": false
+        },
+        {
+          "name": "Status",
+          "action": "./bin/dashboard.sh status",
+          "exitmenu": false,
+          "refresh": false,
+          "status": true
+        },
+        {
+          "name": "Write Device Report",
+          "action": "./bin/dashboard.sh probe",
+          "exitmenu": false,
+          "refresh": false,
+          "status": true
+        }
+      ]
+    }
+  ]
+}

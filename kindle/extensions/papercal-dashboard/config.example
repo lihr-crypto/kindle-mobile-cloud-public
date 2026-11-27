@@ -1,0 +1,6 @@
+# 从手机工作台「Kindle 设置」下载 dashboard.conf 后放在本目录。
+# 本示例没有真实令牌，不能用于联网。
+DASHBOARD_URL=https://dashboard.example.com
+DEVICE_TOKEN=REPLACE_WITH_DEVICE_READ_ONLY_TOKEN
+FBINK_PATH=auto
+POLL_SECONDS=60

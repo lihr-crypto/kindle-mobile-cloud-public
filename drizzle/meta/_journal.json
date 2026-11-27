@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1791873470719,
+      "tag": "0000_broad_magneto",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1791902253668,
+      "tag": "0001_late_absorbing_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1791981154161,
+      "tag": "0002_overjoyed_phantom_reporter",
+      "breakpoints": true
+    }
+  ]
+}

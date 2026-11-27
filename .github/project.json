@@ -1,0 +1,8 @@
+{
+  "name": "kindle-mobile-cloud",
+  "category": "dashboard",
+  "title": "手机与 Kindle 云端日常工作台",
+  "status": "current",
+  "catalog": "https://github.com/lihr-crypto?tab=repositories",
+  "migration_date": "2026-10-18"
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffffff">
+  <title>Kindle 日常工作台</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/kindle.css?v=focus-1">
+</head>
+<body>
+  <nav id="toolbar" aria-label="工作台显示控制" hidden>
+    <button id="page-weather" type="button" aria-pressed="false">天气</button>
+    <button id="page-work" type="button" aria-pressed="false">事项</button>
+    <button id="page-current" type="button" aria-pressed="true">跟随手机</button>
+    <button id="refresh-frame" type="button">刷新</button>
+    <button id="pause-frame" type="button" aria-pressed="false">暂停</button>
+    <button id="fullscreen-view" type="button" aria-pressed="false">全屏</button>
+    <button id="close-controls" type="button">收起</button>
+  </nav>
+  <main id="frame-stage" aria-label="Kindle 只读工作台">
+    <div id="frame-holder" role="button" tabindex="0" aria-label="点按展开或收起显示菜单" aria-expanded="false"><img id="dashboard-frame" alt="天气、日历或待办与 AI 额度" hidden></div>
+    <p id="empty-message">正在连接工作台…</p>
+  </main>
+  <p id="viewer-hint" role="status" hidden></p>
+  <footer id="viewer-footer" hidden>
+    <p id="viewer-status" role="status" aria-live="polite">正在连接…</p>
+    <p class="exit-help">点画面展开菜单；退出全屏后可用 Kindle 浏览器菜单返回主页。</p>
+  </footer>
+  <script src="/kindle.js?v=focus-1"></script>
+</body>
+</html>

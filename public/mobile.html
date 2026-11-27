@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="工作台"><title>日常工作台</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=20261020"><link rel="apple-touch-icon" href="/icon-180.png?v=20261020"><link rel="stylesheet" href="/mobile.css"></head>
+<body><main>
+<header class="masthead"><a href="/mobile.html" class="brand">日常工作台</a><span id="header-date"></span></header>
+<p id="connection" class="connection" role="status" aria-live="polite">正在连接…</p>
+<section id="connection-recovery" hidden><h1>恢复清单连接</h1><p id="recovery-error">暂时无法连接已保存的清单。</p><p class="muted">重试会保留现有清单。也可以使用之前保存的专属链接重新打开。</p><div class="settings-actions"><button id="retry-connection">重试连接</button><button id="new-workspace" class="secondary">创建新清单</button></div><p class="small muted">创建新清单只更换此浏览器的连接，不会删除原清单。</p></section>
+<div id="app" hidden>
+<p id="demo-note" class="ink-note" hidden>排版示例 · 天气、待办与额度为固定数据</p>
+<section id="today-page" data-view="today">
+<div class="clock-moon"><div><div id="clock" class="clock"></div><p id="city"></p></div><div class="moon-block"><svg id="moon" viewBox="0 0 100 100" role="img" aria-label="月相"></svg><p id="moon-name"></p><small id="moon-light"></small></div></div>
+<div class="section-title"><h2>天气</h2><span id="weather-status"></span></div>
+<div class="weather-main"><strong id="temperature"></strong><div><b id="weather-name"></b><p id="high-low"></p></div></div>
+<dl class="weather-detail"><div><dt>湿度</dt><dd id="humidity"></dd></div><div><dt>体感</dt><dd id="feels-like"></dd></div><div><dt>风</dt><dd id="wind"></dd></div><div><dt>日落</dt><dd id="sunset"></dd></div></dl>
+<svg id="weather-chart" viewBox="0 0 360 142" role="img" aria-label="未来温度折线与降雨走势图"></svg><p id="chart-key" class="chart-key"></p><p id="weather-advice" class="ink-note"></p>
+<div class="section-title"><h2>今日</h2><span id="lunar"></span></div>
+<div class="calendar-moon"><div id="month-calendar" class="month-calendar"></div><div class="moon-facts"><p id="moon-rise"></p><p id="moon-set"></p><p id="full-moon"></p><p id="solar-term"></p></div></div>
+<p class="small muted">月历上的圆点表示该日有工作台待办。</p><div id="today-agenda"></div>
+<div class="section-title"><h2>今年</h2><span id="year-progress-label"></span></div><p class="year-remaining">还剩 <b id="year-days"></b> 天</p><div id="year-progress" class="progress" role="progressbar" aria-label="年度已过比例"><span></span></div>
+</section>
+<section id="work-page" data-view="work" hidden>
+<div class="page-title"><h1>今日事项</h1><button id="add-todo" class="small-button">＋ 待办</button></div><p id="task-count" class="muted"></p>
+<div class="section-title"><h2>待办</h2><span>保存后自动更新画面</span></div><div id="todo-list"></div>
+<details id="future-events"><summary>接下来的待办</summary><div id="future-agenda"></div></details><details id="completed-events"><summary>已完成</summary><div id="completed-todos"></div></details>
+<div class="section-title"><h2>AI 额度</h2><span id="quota-status"></span></div><div id="quota-windows" class="quota-windows"></div><p id="quota-note" class="ink-note"></p>
+</section>
+<section id="settings-page" data-view="settings" hidden>
+<h1>设置</h1><div class="section-title"><h2>待办更新</h2></div><p>在“事项”页直接添加、编辑和勾选完成。清单保存到云端，使用同一专属链接的设备会共享这份数据。</p><p class="muted">Apple 提醒事项与日历同步暂不启用。需要显示的事项可在这里填写标题和截止时间。</p>
+<div class="section-title"><h2>你的清单</h2></div><p>无需账号。此浏览器会记住你的清单；换手机或清理浏览器数据后，可用专属链接恢复。</p><div class="settings-actions"><button id="save-link" class="secondary">保存专属链接</button><button id="download-backup" class="secondary">下载 JSON 备份</button></div><p class="small muted">持有专属链接的人可以查看和编辑清单。请存到自己的备忘录，不要公开分享。</p>
+<div class="section-title"><h2>天气地点</h2></div><p id="settings-city"></p><button id="use-location" class="secondary" aria-pressed="false">开启位置跟随</button><p id="location-status" class="small" role="status" aria-live="polite"></p><p id="geo-note" class="muted small"></p><form id="location-form"><label>地区名称<input id="location-name" maxlength="60" required></label><div class="input-pair"><label>纬度<input id="latitude" type="number" min="-90" max="90" step="any" required></label><label>经度<input id="longitude" type="number" min="-180" max="180" step="any" required></label></div><label>时区<input id="time-zone" required></label><button class="secondary">保存固定地区</button></form>
+<div class="section-title"><h2>AI 额度来源</h2></div><label>Kindle 和手机上显示的额度<select id="quota-provider"><option value="codex">Codex</option><option value="claude">Claude</option></select></label><p id="quota-sources" class="small muted"></p><p>Codex 额度由 Mac 上已登录的采集端每五分钟读取，网页版无需账号。Claude 额度是快照：在桌面 App 里对 Claude 说“更新 Kindle 额度”，或由定时任务推送。</p><p class="small muted">Claude 读数在下一次推送前不会变化；定时任务开始前看到“截至”较早或已过期是正常的。</p><button id="download-collector" class="secondary">下载采集配置</button><p class="small muted">配置中包含这份清单的采集凭据，请仅交给自己的采集端。</p>
+<div class="section-title"><h2>Kindle 显示</h2></div><p>手机编辑后，Kindle 联网时每分钟更新。安装扩展并放入配置后，在书库打开 Dashboard（日常工作台）全屏显示。点画面展开菜单，可切换天气/事项、跟随手机选页、刷新或退出。</p><label>Kindle 默认页面<select id="kindle-page"><option value="weather">天气、日历与月亮</option><option value="work">待办与 AI 额度</option></select></label><div class="settings-actions"><a href="/downloads/papercal-kindle.zip" download>下载安装包</a><button id="download-kindle" class="secondary">生成 Kindle 配置</button><button id="revoke-kindle" class="secondary">停用 Kindle 连接</button></div><p class="small muted">生成新配置会立即替换旧设备凭据。Kindle 只能读取画面；配置与专属链接请妥善保存。断网时屏幕会保留旧画面和旧时间。</p><p id="kindle-note" class="small muted"></p>
+<div class="section-title"><h2>天气来源</h2></div><p class="small muted">优先使用 Open-Meteo；服务不可用时使用 MET Norway 预报。备用源的降雨柱表示毫米，并标注时间跨度，未知字段显示“—”。</p><p class="small muted">MET Norway 数据依 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> 使用，由本工作台整理显示；<a href="https://api.met.no/" target="_blank" rel="noreferrer">来源说明</a>。</p>
+<div class="section-title"><h2>显示与连接</h2></div><p>在 Safari 中选择“分享 → 添加到主屏幕”，可像 App 一样打开。添加到主屏幕需要在手机上操作。</p><div class="settings-actions"><button id="refresh" class="secondary">刷新数据</button><button id="toggle-demo" class="secondary">查看排版示例</button></div><p class="small muted">手机流量或 Wi-Fi 均可连接。云端保存天气与待办；离线时保留当前画面，联网后恢复更新。</p>
+</section>
+<nav class="bottom-nav" aria-label="工作台页面"><button data-nav="today" aria-pressed="true">今日</button><button data-nav="work" aria-pressed="false">事项</button><button data-nav="settings" aria-pressed="false">设置</button></nav>
+</div></main>
+<dialog id="todo-dialog"><form id="todo-form"><div class="dialog-head"><h2 id="todo-heading">添加待办</h2><button id="close-todo" type="button" class="secondary" aria-label="关闭">×</button></div><input id="todo-id" type="hidden"><label>事项<input id="todo-title" required maxlength="100"></label><label>截止时间<input id="todo-due" type="datetime-local"></label><label>优先级<select id="todo-priority"><option value="normal">普通</option><option value="high">优先</option></select></label><p class="small muted">填写截止时间后，会出现在相应日期的月历上。</p><button id="save-todo">保存</button></form></dialog>
+<dialog id="link-dialog"><div class="dialog-head"><h2>保存专属链接</h2><button id="close-link" type="button" class="secondary" aria-label="关闭专属链接">×</button></div><p>复制下面的链接，保存在自己的备忘录中。</p><label>专属链接<input id="private-link" type="text" readonly autocomplete="off" spellcheck="false"></label><p class="small muted">持有此链接即可查看和编辑清单。</p></dialog>
+<p id="message" class="toast" role="status" aria-live="polite" hidden></p><script src="/location-tracker.js"></script><script src="/mobile.js"></script></body></html>

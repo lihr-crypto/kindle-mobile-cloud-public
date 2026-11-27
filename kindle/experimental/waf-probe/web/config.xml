@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<widget id="com.papercal.dashboard.fullscreen.probe" version="5.0" viewmodes="fullscreen" xmlns="http://www.w3.org/ns/widgets" xmlns:kindle="http://kindle.amazon.com/ns/widget-extensions">
+  <name xml:lang="en">Papercal Fullscreen Probe</name>
+  <description xml:lang="en">Local display compatibility test, with timed exit.</description>
+  <content src="index.html" />
+  <kindle:chrome><kindle:asset key="configureSearchBar" value="none" /></kindle:chrome>
+  <kindle:gestures><kindle:param name="tap" value="yes" /></kindle:gestures>
+  <feature name="http://kindle.amazon.com/apis" required="true"><param name="appmgr" value="yes" /><param name="gestures" value="yes" /><param name="dev" value="yes" /></feature>
+  <kindle:settings><kindle:setting name="internetRequired" value="no" /><kindle:setting name="saveContext" value="no" /></kindle:settings>
+</widget>
